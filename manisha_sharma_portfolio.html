@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Manisha Sharma — Senior Accountant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════ TOKENS ═══════════════════════════ */
+:root{
+  --ease-expo:cubic-bezier(0.16,1,0.3,1);
+  --ease-spring:cubic-bezier(0.34,1.56,0.64,1);
+}
+[data-theme="dark"]{
+  --bg:#030d0a;
+  --bg2:#060f0c;
+  --bg3:#0a1712;
+  --surface:rgba(12,28,22,0.8);
+  --border:rgba(255,255,255,0.06);
+  --border-accent:rgba(52,211,153,0.3);
+  --text:#edfaf5;
+  --text2:#7fb8a0;
+  --muted:#3d6b57;
+  --A:#34d399;
+  --B:#14b8a6;
+  --C:#fbbf24;
+  --glowA:rgba(52,211,153,0.18);
+  --glowB:rgba(20,184,166,0.14);
+  --nav-bg:rgba(3,13,10,0.82);
+  --card:rgba(10,24,18,0.75);
+  --shadow:0 12px 50px rgba(0,0,0,0.65);
+}
+[data-theme="light"]{
+  --bg:#f0fdf7;
+  --bg2:#e6f9f2;
+  --bg3:#d1f5e8;
+  --surface:rgba(255,255,255,0.9);
+  --border:rgba(0,0,0,0.07);
+  --border-accent:rgba(16,185,129,0.28);
+  --text:#062016;
+  --text2:#2d6b52;
+  --muted:#7fb8a0;
+  --A:#059669;
+  --B:#0d9488;
+  --C:#d97706;
+  --glowA:rgba(16,185,129,0.1);
+  --glowB:rgba(13,148,136,0.08);
+  --nav-bg:rgba(240,253,247,0.88);
+  --card:rgba(255,255,255,0.95);
+  --shadow:0 12px 50px rgba(16,100,70,0.12);
+}
+
+/* ═══════════════════════════ RESET ═══════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--bg);color:var(--text);
+  overflow-x:hidden;
+  transition:background .45s ease,color .45s ease;
+  cursor:none;
+}
+a{text-decoration:none;color:inherit}
+
+/* ═══════════════════════════ CURSOR ═══════════════════════════ */
+#cd,#cr{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+#cd{width:7px;height:7px;background:var(--A);transition:background .2s,width .25s,height .25s}
+#cr{
+  width:34px;height:34px;
+  border:1.5px solid var(--A);opacity:.55;
+  transition:width .35s var(--ease-expo),height .35s var(--ease-expo),opacity .3s,border-color .2s;
+}
+body:has(a:hover) #cr,body:has(button:hover) #cr{width:52px;height:52px;opacity:1;border-color:var(--B)}
+body:has(a:hover) #cd{background:var(--B)}
+
+/* ═══════════════════════════ ORBS ═══════════════════════════ */
+.orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+.o1{width:560px;height:560px;background:rgba(52,211,153,.08);top:-120px;right:-80px;animation:drift 22s ease-in-out infinite}
+.o2{width:420px;height:420px;background:rgba(20,184,166,.07);bottom:5%;left:-120px;animation:drift 18s ease-in-out infinite -7s}
+.o3{width:320px;height:320px;background:rgba(251,191,36,.04);top:55%;left:55%;animation:drift 26s ease-in-out infinite -13s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(50px,-70px) scale(1.06)}66%{transform:translate(-35px,50px) scale(.96)}}
+
+/* noise */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.022;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+
+/* ═══════════════════════════ NAV ═══════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 3rem;
+  background:var(--nav-bg);
+  backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
+  border-bottom:1px solid var(--border);
+  transition:background .4s;
+}
+.nlogo{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:1.45rem;
+  background:linear-gradient(135deg,var(--A),var(--B));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:-.03em;
+}
+.nlinks{display:flex;gap:2.2rem;list-style:none}
+.nlinks a{
+  font-family:'Fira Code',monospace;font-size:.73rem;
+  color:var(--text2);letter-spacing:.07em;
+  position:relative;transition:color .2s;
+}
+.nlinks a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;
+  height:1px;background:var(--A);
+  transform:scaleX(0);transform-origin:right;
+  transition:transform .35s var(--ease-expo);
+}
+.nlinks a:hover{color:var(--A)}
+.nlinks a:hover::after{transform:scaleX(1);transform-origin:left}
+.nright{display:flex;align-items:center;gap:1rem}
+
+/* theme pill */
+.tpill{
+  display:flex;align-items:center;gap:.45rem;
+  background:var(--bg3);border:1px solid var(--border-accent);
+  border-radius:999px;padding:.32rem .8rem;
+  font-family:'Fira Code',monospace;font-size:.68rem;color:var(--text2);
+  cursor:pointer;transition:background .3s,color .2s;
+  user-select:none;
+}
+.tpill:hover{background:var(--border-accent);color:var(--A)}
+.tpill-dot{
+  width:14px;height:14px;border-radius:50%;
+  background:linear-gradient(135deg,var(--A),var(--B));
+  display:flex;align-items:center;justify-content:center;font-size:.55rem;
+  transition:transform .4s var(--ease-spring);
+}
+[data-theme="light"] .tpill-dot{transform:rotate(180deg)}
+
+/* ═══════════════════════════ LAYOUT ═══════════════════════════ */
+main{position:relative;z-index:1}
+section{padding:7.5rem 0;position:relative}
+.wrap{max-width:1120px;margin:0 auto;padding:0 2.5rem}
+
+/* labels + headings */
+.lbl{
+  font-family:'Fira Code',monospace;font-size:.68rem;
+  letter-spacing:.22em;color:var(--A);text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:.55rem;margin-bottom:.9rem;
+}
+.lbl::before{content:'';display:inline-block;width:22px;height:1px;background:var(--A)}
+.hdg{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(2.2rem,4.5vw,3.4rem);
+  line-height:1.07;letter-spacing:-.04em;margin-bottom:3.5rem;
+}
+.hdg em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--A),var(--B) 55%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ═══════════════════════════ BUTTONS ═══════════════════════════ */
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;
+  padding:.82rem 1.75rem;border-radius:10px;
+  transition:transform .28s var(--ease-spring),box-shadow .28s;
+  position:relative;overflow:hidden;
+}
+.btn::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(255,255,255,.13);opacity:0;transition:opacity .2s;
+}
+.btn:hover::after{opacity:1}
+.btn:active{transform:scale(.97)!important}
+.btna{
+  background:linear-gradient(135deg,var(--A),var(--B));
+  color:#fff;box-shadow:0 4px 28px rgba(52,211,153,.4);
+}
+.btna:hover{transform:translateY(-4px);box-shadow:0 10px 44px rgba(52,211,153,.55)}
+.btnb{
+  background:transparent;
+  border:1px solid var(--border-accent);color:var(--text);
+}
+.btnb:hover{border-color:var(--A);color:var(--A);transform:translateY(-3px)}
+
+/* ═══════════════════════════ HERO ═══════════════════════════ */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:6rem;overflow:hidden}
+.hero-wrap{
+  max-width:1120px;margin:0 auto;padding:0 2.5rem;
+  display:grid;grid-template-columns:1fr 410px;gap:5rem;align-items:center;
+}
+
+.badge{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:linear-gradient(135deg,rgba(52,211,153,.1),rgba(20,184,166,.07));
+  border:1px solid rgba(52,211,153,.28);border-radius:999px;
+  padding:.42rem 1.1rem;
+  font-family:'Fira Code',monospace;font-size:.72rem;color:var(--A);
+  margin-bottom:1.9rem;
+  animation:fadeDown .85s var(--ease-expo) .2s both;
+}
+.bdot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--B);box-shadow:0 0 8px var(--B);
+  animation:blink 2.4s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+
+.hname{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(3.5rem,7vw,6.5rem);
+  line-height:.93;letter-spacing:-.05em;
+  margin-bottom:.7rem;
+  animation:fadeUp .9s var(--ease-expo) .38s both;
+}
+.hname .g{
+  background:linear-gradient(135deg,var(--A) 0%,var(--B) 50%,var(--C) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  display:inline-block;
+}
+
+.hrole{
+  font-family:'Fira Code',monospace;font-size:.85rem;
+  color:var(--text2);margin-bottom:1.6rem;letter-spacing:.04em;
+  animation:fadeUp .9s var(--ease-expo) .52s both;
+}
+.hrole span{color:var(--B)}
+
+.hdesc{
+  font-size:1.05rem;line-height:1.82;color:var(--text2);
+  max-width:490px;margin-bottom:2.8rem;
+  animation:fadeUp .9s var(--ease-expo) .66s both;
+}
+
+.hctas{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  animation:fadeUp .9s var(--ease-expo) .8s both;
+}
+
+/* ── hero card ── */
+.hcard{
+  background:var(--card);border:1px solid var(--border);border-radius:24px;
+  padding:2.4rem;backdrop-filter:blur(20px);box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+  animation:fadeLeft 1s var(--ease-expo) .5s both;
+}
+.hcard::before{
+  content:'';position:absolute;top:-90px;right:-90px;
+  width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,var(--glowA) 0%,transparent 70%);
+  animation:spin 14s linear infinite;
+}
+.hcard::after{
+  content:'';position:absolute;bottom:-60px;left:-60px;
+  width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,var(--glowB) 0%,transparent 70%);
+  pointer-events:none;
+}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:2rem}
+.sbox{
+  text-align:center;padding:.9rem .6rem;
+  background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:12px;
+  transition:border-color .3s,transform .3s;
+}
+.sbox:hover{border-color:var(--border-accent);transform:translateY(-2px)}
+.snum{
+  font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;
+  background:linear-gradient(135deg,var(--A),var(--B));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.slbl{font-size:.68rem;color:var(--muted);margin-top:.15rem}
+
+.sbars{display:flex;flex-direction:column;gap:.88rem}
+.sbar-lbl{
+  display:flex;justify-content:space-between;
+  font-family:'Fira Code',monospace;font-size:.65rem;
+  color:var(--text2);margin-bottom:.3rem;
+}
+.sbar-track{height:5px;background:var(--bg3);border-radius:999px;overflow:visible;position:relative}
+.sbar-fill{
+  height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--A),var(--B));
+  position:relative;
+  animation:growB 1.9s var(--ease-expo) 1.1s both;
+}
+.sbar-fill::after{
+  content:'';position:absolute;right:-1px;top:50%;transform:translate(50%,-50%);
+  width:9px;height:9px;border-radius:50%;
+  background:var(--B);box-shadow:0 0 10px var(--B);
+}
+@keyframes growB{from{width:0!important}}
+
+/* ═══════════════════════════ ABOUT ═══════════════════════════ */
+#about{background:var(--bg2)}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.atext p{font-size:.97rem;line-height:1.86;color:var(--text2);margin-bottom:1rem}
+.atext strong{color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem}
+.chip{
+  display:inline-flex;align-items:center;gap:.35rem;
+  background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);
+  border-radius:999px;padding:.36rem .88rem;
+  font-family:'Fira Code',monospace;font-size:.68rem;color:var(--A);
+  transition:background .2s,transform .22s;
+}
+.chip:hover{background:rgba(52,211,153,.18);transform:translateY(-2px)}
+
+.scat h3{
+  font-family:'Fira Code',monospace;font-size:.62rem;
+  letter-spacing:.16em;color:var(--muted);text-transform:uppercase;
+  margin-bottom:.65rem;margin-top:1.4rem;
+}
+.tcloud{display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{
+  background:var(--surface);border:1px solid var(--border);border-radius:6px;
+  padding:.3rem .7rem;font-family:'Fira Code',monospace;font-size:.67rem;color:var(--text2);
+  transition:border-color .2s,color .2s,transform .22s,box-shadow .22s;
+}
+.tag:hover{border-color:var(--A);color:var(--A);transform:translateY(-2px);box-shadow:0 4px 14px var(--glowA)}
+.ta{border-color:rgba(52,211,153,.28);color:var(--A)}
+.tb{border-color:rgba(20,184,166,.28);color:var(--B)}
+.tc{border-color:rgba(251,191,36,.28);color:var(--C)}
+
+/* ═══════════════════════════ EXPERIENCE ═══════════════════════════ */
+.tl{position:relative;padding-left:2.5rem}
+.tl::before{
+  content:'';position:absolute;left:0;top:10px;bottom:10px;width:1px;
+  background:linear-gradient(to bottom,var(--A),var(--B),transparent);
+}
+.ti{
+  position:relative;margin-bottom:2.5rem;
+  padding:2rem 2rem 2rem 2rem;
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  backdrop-filter:blur(14px);
+  transition:border-color .3s,transform .35s var(--ease-expo),box-shadow .35s;
+}
+.ti:hover{border-color:var(--border-accent);transform:translateX(8px);box-shadow:var(--shadow)}
+.tdot{
+  position:absolute;left:-3.3rem;top:2.3rem;
+  width:14px;height:14px;border-radius:50%;background:var(--A);
+  box-shadow:0 0 0 3px var(--bg),0 0 18px var(--A);
+  transition:transform .3s var(--ease-spring);
+}
+.ti:hover .tdot{transform:scale(1.35)}
+.tdot.teal{background:var(--B);box-shadow:0 0 0 3px var(--bg),0 0 18px var(--B)}
+.thead{
+  display:flex;flex-wrap:wrap;align-items:flex-start;
+  justify-content:space-between;gap:.5rem;margin-bottom:.4rem;
+}
+.tco{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem}
+.tper{
+  font-family:'Fira Code',monospace;font-size:.65rem;color:var(--muted);
+  background:var(--bg3);padding:.22rem .7rem;border-radius:999px;
+}
+.tro{font-family:'Fira Code',monospace;font-size:.75rem;color:var(--B);margin-bottom:1.1rem}
+.tul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.tul li{font-size:.91rem;line-height:1.65;color:var(--text2);padding-left:1.3rem;position:relative}
+.tul li::before{content:'▸';position:absolute;left:0;color:var(--A);font-size:.68rem;top:.22rem}
+.hi{color:var(--A);font-weight:600}
+.hi2{color:var(--B);font-weight:600}
+
+/* ═══════════════════════════ SKILLS / COMPETENCIES ═══════════════════════════ */
+#skills{background:var(--bg2)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.pc{
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:2rem;backdrop-filter:blur(14px);
+  transition:border-color .3s,transform .35s var(--ease-expo),box-shadow .35s;
+  position:relative;overflow:hidden;
+}
+.pc::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,var(--glowA) 0%,transparent 70%);
+  pointer-events:none;
+}
+.pc:hover{border-color:var(--border-accent);transform:translateY(-6px);box-shadow:var(--shadow)}
+.pico{font-size:2rem;margin-bottom:1rem;display:block}
+.ptit{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:.5rem}
+.pstack{font-family:'Fira Code',monospace;font-size:.65rem;color:var(--A);margin-bottom:.85rem;letter-spacing:.04em}
+.pdesc{font-size:.88rem;line-height:1.72;color:var(--text2)}
+
+/* ═══════════════════════════ EDUCATION ═══════════════════════════ */
+.egrid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.ecard,.ccard{
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:2.2rem;backdrop-filter:blur(14px);
+  transition:border-color .3s,transform .3s;
+}
+.ecard:hover,.ccard:hover{border-color:var(--border-accent);transform:translateY(-4px)}
+.ecard h3,.ccard h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:.55rem}
+.edeg{font-family:'Fira Code',monospace;font-size:.72rem;color:var(--A);margin-bottom:.4rem}
+.emeta{font-size:.82rem;color:var(--text2);margin-bottom:.6rem}
+.cgpa{font-size:.84rem;color:var(--B);font-weight:600}
+.ciss{font-family:'Fira Code',monospace;font-size:.72rem;color:var(--A);margin-bottom:.4rem}
+.cmeta{font-size:.82rem;color:var(--text2);margin-bottom:.9rem}
+
+/* ═══════════════════════════ CONTACT ═══════════════════════════ */
+#contact{}
+.cin{max-width:640px;margin:0 auto;text-align:center}
+.cdesc{font-size:.97rem;line-height:1.78;color:var(--text2);margin-bottom:2.6rem}
+.clinks{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+
+/* ═══════════════════════════ FOOTER ═══════════════════════════ */
+footer{
+  text-align:center;padding:3rem 2rem;
+  border-top:1px solid var(--border);
+  font-family:'Fira Code',monospace;font-size:.7rem;
+  color:var(--muted);line-height:2;position:relative;z-index:1;
+}
+.fg{
+  background:linear-gradient(135deg,var(--A),var(--B));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ═══════════════════════════ REVEAL ═══════════════════════════ */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .78s var(--ease-expo),transform .78s var(--ease-expo)}
+.rvl{opacity:0;transform:translateX(-34px);transition:opacity .78s var(--ease-expo),transform .78s var(--ease-expo)}
+.rvr{opacity:0;transform:translateX(34px);transition:opacity .78s var(--ease-expo),transform .78s var(--ease-expo)}
+.rv.on,.rvl.on,.rvr.on{opacity:1;transform:translate(0)}
+
+/* stagger */
+.sg>*{transition-delay:calc(var(--i,0)*.08s)}
+.sg>*:nth-child(1){--i:1}.sg>*:nth-child(2){--i:2}.sg>*:nth-child(3){--i:3}
+.sg>*:nth-child(4){--i:4}.sg>*:nth-child(5){--i:5}
+
+/* ═══════════════════════════ KFs ═══════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+
+/* scrollbar */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--A);border-radius:999px}
+
+/* ═══════════════════════════ RESPONSIVE ═══════════════════════════ */
+@media(max-width:960px){
+  .hero-wrap{grid-template-columns:1fr;gap:3rem}
+  .hcard{display:none}
+  .agrid{grid-template-columns:1fr;gap:3rem}
+  .pgrid{grid-template-columns:1fr}
+  .egrid{grid-template-columns:1fr}
+  nav{padding:1rem 1.5rem}
+  .nlinks{display:none}
+  body{cursor:auto}
+  #cd,#cr{display:none}
+}
+
+/* ── magnetic util ── */
+.mag{transition:transform .4s var(--ease-spring)}
+</style>
+</head>
+<body>
+
+<!-- cursor -->
+<div id="cd"></div>
+<div id="cr"></div>
+
+<!-- orbs -->
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+<div class="orb o3"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nlogo">MS.</a>
+  <ul class="nlinks">
+    <li><a href="#about">about</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#skills">expertise</a></li>
+    <li><a href="#education">education</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+  <div class="nright">
+    <div class="tpill" id="tToggle">
+      <div class="tpill-dot" id="tDot"><span id="tIco">🌙</span></div>
+      <span id="tTxt">dark</span>
+    </div>
+    <a class="btn btna" href="mailto:manisha.sharma79@yahoo.com" style="padding:.52rem 1.15rem;font-size:.76rem">Hire Me ↗</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-wrap">
+    <div>
+      <div class="badge"><span class="bdot"></span>Open to new opportunities</div>
+      <h1 class="hname">
+        <span id="sn1">Manisha</span><br>
+        <span class="g" id="sn2">Sharma.</span>
+      </h1>
+      <p class="hrole">Senior Accountant <span>·</span> Finance & Compliance <span>·</span> Power BI</p>
+      <p class="hdesc">
+        I turn complex financials into clarity. From end-to-end payroll to GST/TDS compliance — I build accurate books, automate reporting, and keep organisations fully compliant and financially sharp.
+      </p>
+      <div class="hctas">
+        <a href="#experience" class="btn btna mag">View Experience ↓</a>
+        <a href="mailto:manisha.sharma79@yahoo.com" class="btn btnb mag">✉ Get In Touch</a>
+      </div>
+    </div>
+
+    <div class="hcard">
+      <div class="sgrid">
+        <div class="sbox"><div class="snum" data-to="3" data-suf="+">0+</div><div class="slbl">Years Experience</div></div>
+        <div class="sbox"><div class="snum" data-to="100" data-suf="%">0%</div><div class="slbl">Payroll Accuracy</div></div>
+        <div class="sbox"><div class="snum" data-to="2" data-suf="">0</div><div class="slbl">ERP Platforms</div></div>
+        <div class="sbox"><div class="snum">M.Com</div><div class="slbl">Hons · Utkal Univ.</div></div>
+      </div>
+      <div class="sbars">
+        <div><div class="sbar-lbl"><span>Financial Reporting</span><span>95%</span></div><div class="sbar-track"><div class="sbar-fill" style="width:95%"></div></div></div>
+        <div><div class="sbar-lbl"><span>Payroll & Compliance</span><span>97%</span></div><div class="sbar-track"><div class="sbar-fill" style="width:97%"></div></div></div>
+        <div><div class="sbar-lbl"><span>Advanced Excel / Power BI</span><span>90%</span></div><div class="sbar-track"><div class="sbar-fill" style="width:90%"></div></div></div>
+        <div><div class="sbar-lbl"><span>GST / TDS Filings</span><span>95%</span></div><div class="sbar-track"><div class="sbar-fill" style="width:95%"></div></div></div>
+        <div><div class="sbar-lbl"><span>Zoho Books / QuickBooks</span><span>92%</span></div><div class="sbar-track"><div class="sbar-fill" style="width:92%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="wrap">
+    <p class="lbl rv">About</p>
+    <h2 class="hdg rv">Numbers meet <em>precision.</em></h2>
+    <div class="agrid">
+      <div class="atext rvl">
+        <p>I'm a <strong>Senior Accountant & Finance Operations Specialist</strong> based in Hyderabad, currently at <strong>Acuity Software Technologies</strong>, where I lead financial data migration, manage full payroll lifecycles, and handle UK accounting operations end-to-end.</p>
+        <p>My work spans the complete finance stack — statutory compliance (PF, PT, TDS, GST), AP/AR management, MIS reporting, budgeting, and financial close. I believe great accounting is invisible: it just makes everything accurate and audit-ready.</p>
+        <p>I leverage <strong>Power BI</strong> and <strong>Advanced Excel</strong> to automate financial dashboards and generate actionable insights, and I'm experienced in migrating accounting systems — most recently from <strong>QuickBooks to Zoho Books</strong> with full reconciliation.</p>
+        <div class="chips">
+          <a href="mailto:manisha.sharma79@yahoo.com" class="chip">✉ manisha.sharma79@yahoo.com</a>
+          <a href="https://linkedin.com/in/manisha-sharma-4a0b961a2" target="_blank" class="chip">↗ LinkedIn</a>
+          <span class="chip">📍 Hyderabad, India</span>
+          <span class="chip">📞 +91 82494 77291</span>
+        </div>
+      </div>
+      <div class="scat rvr">
+        <h3>Accounting & Reporting</h3>
+        <div class="tcloud">
+          <span class="tag ta">General Ledger</span><span class="tag ta">P&L Preparation</span><span class="tag ta">Balance Sheet</span><span class="tag ta">Cash Flow</span><span class="tag ta">MIS Reports</span>
+        </div>
+        <h3>Compliance & Taxation</h3>
+        <div class="tcloud">
+          <span class="tag tb">GST Filings</span><span class="tag tb">TDS</span><span class="tag tb">PF</span><span class="tag tb">PT</span><span class="tag tb">Statutory Compliance</span><span class="tag tb">Tax Documentation</span>
+        </div>
+        <h3>Tools & Software</h3>
+        <div class="tcloud">
+          <span class="tag">Zoho Books</span><span class="tag">QuickBooks</span><span class="tag">SAP (Basic)</span><span class="tag">Power BI</span><span class="tag">Advanced Excel</span><span class="tag">Power Query</span><span class="tag">Pivot Tables</span>
+        </div>
+        <h3>Operations</h3>
+        <div class="tcloud">
+          <span class="tag tc">Payroll Processing</span><span class="tag tc">AP / AR</span><span class="tag tc">Budgeting</span><span class="tag tc">Forecasting</span><span class="tag tc">Variance Analysis</span><span class="tag tc">UK Accounting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section id="experience">
+  <div class="wrap">
+    <p class="lbl rv">Work History</p>
+    <h2 class="hdg rv">Where I've <em>built accuracy.</em></h2>
+    <div class="tl">
+      <div class="ti rv">
+        <div class="tdot"></div>
+        <div class="thead">
+          <span class="tco">Acuity Software Technologies</span>
+          <span class="tper">Dec 2025 – Present · Hyderabad</span>
+        </div>
+        <div class="tro">Senior Accountant</div>
+        <ul class="tul">
+          <li>Leading migration of financial data from <span class="hi">QuickBooks to Zoho Books</span> ensuring full reconciliation and improved system accuracy.</li>
+          <li>Managing complete <span class="hi">payroll lifecycle</span> including salary processing and statutory compliance (PF, PT, TDS, GST).</li>
+          <li>Handling <span class="hi">UK accounting processes</span> including bookkeeping, reconciliation, and financial reporting for international operations.</li>
+          <li>Monitoring Accounts Payable and Accounts Receivable to ensure <span class="hi">timely vendor payments</span> and collections.</li>
+          <li>Generating financial reports and variance analysis to support <span class="hi">management decision-making</span>.</li>
+          <li>Utilising <span class="hi">Advanced Excel and Power BI</span> for financial analysis and reporting automation.</li>
+        </ul>
+      </div>
+      <div class="ti rv">
+        <div class="tdot teal"></div>
+        <div class="thead">
+          <span class="tco">ITRadiant Solutions Pvt. Ltd.</span>
+          <span class="tper">Oct 2022 – Nov 2025 · Hyderabad</span>
+        </div>
+        <div class="tro">Senior Executive — Accounts & Finance</div>
+        <ul class="tul">
+          <li>Independently managed <span class="hi">end-to-end accounting operations</span> including payroll, taxation, and statutory compliance across the organisation.</li>
+          <li>Prepared <span class="hi2">Balance Sheets, Profit & Loss statements</span>, and MIS reports for senior management review.</li>
+          <li>Managed Accounts Payable & Receivable — improving payment tracking and <span class="hi2">cash flow visibility</span> significantly.</li>
+          <li>Performed budgeting, forecasting, and <span class="hi2">financial planning</span> to support operational decisions at the leadership level.</li>
+          <li>Developed financial reports using <span class="hi2">Advanced Excel and Power BI dashboards</span> for actionable business insights.</li>
+          <li>Worked extensively with <span class="hi2">Zoho Books and QuickBooks</span> for accounting operations and reconciliation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERTISE / SKILLS HIGHLIGHT ═══ -->
+<section id="skills">
+  <div class="wrap">
+    <p class="lbl rv">Core Expertise</p>
+    <h2 class="hdg rv">Built for <em>finance at scale.</em></h2>
+    <div class="pgrid sg">
+      <div class="pc rv">
+        <span class="pico">📊</span>
+        <div class="ptit">Financial Reporting & Analysis</div>
+        <div class="pstack">Excel · Power BI · Power Query · Financial Modeling</div>
+        <p class="pdesc">End-to-end preparation of Balance Sheets, P&L, Cash Flow statements, and MIS dashboards. Variance analysis and budgeting that drives management decisions with clarity.</p>
+      </div>
+      <div class="pc rv">
+        <span class="pico">🧾</span>
+        <div class="ptit">Payroll & Statutory Compliance</div>
+        <div class="pstack">PF · PT · TDS · GST · Tax Documentation</div>
+        <p class="pdesc">Complete payroll lifecycle management with zero compliance gaps. Proven track record in GST/TDS filings, statutory compliance, and accurate tax documentation across organisations.</p>
+      </div>
+      <div class="pc rv">
+        <span class="pico">🔄</span>
+        <div class="ptit">ERP Migration & Reconciliation</div>
+        <div class="pstack">Zoho Books · QuickBooks · SAP · AP/AR</div>
+        <p class="pdesc">Led successful accounting system migration from QuickBooks to Zoho Books with full reconciliation. Experienced in AP/AR management, bookkeeping, and UK accounting operations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EDUCATION ═══ -->
+<section id="education">
+  <div class="wrap">
+    <p class="lbl rv">Credentials</p>
+    <h2 class="hdg rv">Education & <em>Qualifications.</em></h2>
+    <div class="egrid">
+      <div class="ecard rv">
+        <h3>Utkal University, Bhubaneswar</h3>
+        <div class="edeg">Master of Commerce (M.Com — Hons)</div>
+        <div class="emeta">Bhubaneswar, Odisha · Graduated 2020</div>
+        <div class="cgpa">🎓 Post-Graduate in Commerce</div>
+      </div>
+      <div class="ecard rv">
+        <h3>Christ College, Cuttack</h3>
+        <div class="edeg">Bachelor of Commerce (B.Com — Hons)</div>
+        <div class="emeta">Cuttack, Odisha · Graduated 2018</div>
+        <div class="cgpa">🎓 Commerce Honours</div>
+      </div>
+      <div class="ccard rv">
+        <h3>Advanced Excel & Power BI</h3>
+        <div class="ciss">Core Technical Proficiencies</div>
+        <div class="cmeta">Pivot Tables · Power Query · Data Analysis · Financial Dashboards · Reporting Automation</div>
+        <div class="tcloud">
+          <span class="tag tc">Power BI</span><span class="tag tc">Advanced Excel</span><span class="tag tc">Pivot Tables</span><span class="tag tc">Power Query</span>
+        </div>
+      </div>
+      <div class="ccard rv">
+        <h3>ERP & Accounting Software</h3>
+        <div class="ciss">Platform Expertise</div>
+        <div class="cmeta">Multi-platform accounting proficiency with hands-on migration experience across leading ERP systems</div>
+        <div class="tcloud">
+          <span class="tag ta">Zoho Books</span><span class="tag ta">QuickBooks</span><span class="tag ta">SAP (Basic)</span><span class="tag ta">UK Accounting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="cin">
+      <p class="lbl rv" style="justify-content:center">Let's Talk</p>
+      <h2 class="hdg rv" style="text-align:center">Open to <em>great<br>opportunities.</em></h2>
+      <p class="cdesc rv">Whether you need a Senior Accountant, Finance Operations Lead, or Compliance specialist — I'd love to connect. Especially interested in roles involving financial reporting, payroll management, and accounting system optimisation.</p>
+      <div class="clinks rv">
+        <a href="mailto:manisha.sharma79@yahoo.com" class="btn btna mag">✉ Email Me</a>
+        <a href="https://linkedin.com/in/manisha-sharma-4a0b961a2" target="_blank" class="btn btnb mag">↗ LinkedIn</a>
+        <a href="tel:+918249477291" class="btn btnb mag">📞 Call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2025 <span class="fg">Manisha Sharma</span></p>
+  <p>Hyderabad, India · Senior Accountant · Open to work</p>
+</footer>
+
+<script>
+/* ── CURSOR ── */
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.left=mx+'px';cd.style.top=my+'px'});
+(function ac(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(ac)})();
+
+/* ── THEME TOGGLE ── */
+let dark=true;
+const html=document.documentElement;
+const tIco=document.getElementById('tIco');
+const tTxt=document.getElementById('tTxt');
+document.getElementById('tToggle').addEventListener('click',()=>{
+  dark=!dark;
+  html.setAttribute('data-theme',dark?'dark':'light');
+  tIco.textContent=dark?'🌙':'☀️';
+  tTxt.textContent=dark?'dark':'light';
+});
+
+/* ── SCROLL REVEAL ── */
+const rvEls=document.querySelectorAll('.rv,.rvl,.rvr');
+const io=new IntersectionObserver(en=>{
+  en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}});
+},{threshold:.1});
+rvEls.forEach(el=>io.observe(el));
+
+/* ── COUNT-UP ── */
+document.querySelectorAll('.snum[data-to]').forEach(el=>{
+  const t=+el.dataset.to,suf=el.dataset.suf||'';
+  const cio=new IntersectionObserver(en=>{
+    if(!en[0].isIntersecting)return;
+    cio.disconnect();
+    let s=null;
+    (function step(ts){
+      if(!s)s=ts;
+      const p=Math.min((ts-s)/1700,1);
+      const e2=1-Math.pow(1-p,4);
+      el.textContent=Math.round(e2*t)+suf;
+      if(p<1)requestAnimationFrame(step);
+    })(performance.now());
+  },{threshold:.6});
+  cio.observe(el);
+});
+
+/* ── TEXT SCRAMBLE ── */
+class Scramble{
+  constructor(el){this.el=el;this.ch='!<>-_\\/[]{}—=+*^?#@$abcdefghijklmnop';this.update=this.update.bind(this)}
+  set(txt){
+    const old=this.el.innerText,len=Math.max(old.length,txt.length);
+    const p=new Promise(r=>this.res=r);
+    this.q=[];
+    for(let i=0;i<len;i++){
+      const s=Math.floor(Math.random()*18),e=s+Math.floor(Math.random()*18);
+      this.q.push({from:old[i]||'',to:txt[i]||'',s,e,char:''});
+    }
+    cancelAnimationFrame(this.raf);this.f=0;this.update();return p;
+  }
+  update(){
+    let out='',done=0;
+    for(let i=0;i<this.q.length;i++){
+      const {from,to,s,e}=this.q[i];let{char}=this.q[i];
+      if(this.f>=e){done++;out+=to;}
+      else if(this.f>=s){
+        if(!char||Math.random()<.28){char=this.ch[Math.floor(Math.random()*this.ch.length)];this.q[i].char=char;}
+        out+=`<span style="opacity:.45;color:var(--B)">${char}</span>`;
+      }else out+=from;
+    }
+    this.el.innerHTML=out;
+    if(done===this.q.length)this.res();
+    else{this.raf=requestAnimationFrame(this.update);this.f++;}
+  }
+}
+const s1=document.getElementById('sn1'),s2=document.getElementById('sn2');
+if(s1){
+  const sc1=new Scramble(s1),sc2=new Scramble(s2);
+  setTimeout(()=>sc1.set('Manisha'),500);
+  setTimeout(()=>sc2.set('Sharma.'),820);
+}
+
+/* ── MAGNETIC BUTTONS ── */
+document.querySelectorAll('.mag').forEach(b=>{
+  b.addEventListener('mousemove',e=>{
+    const r=b.getBoundingClientRect();
+    const x=(e.clientX-r.left-r.width/2)*.28;
+    const y=(e.clientY-r.top-r.height/2)*.28;
+    b.style.transform=`translate(${x}px,${y}px) translateY(-3px)`;
+  });
+  b.addEventListener('mouseleave',()=>{b.style.transform='';});
+});
+
+/* ── PARALLAX ORBS ── */
+const o1=document.querySelector('.o1'),o2=document.querySelector('.o2');
+document.addEventListener('mousemove',e=>{
+  const x=e.clientX/window.innerWidth-.5,y=e.clientY/window.innerHeight-.5;
+  o1.style.transform=`translate(${x*45}px,${y*35}px)`;
+  o2.style.transform=`translate(${-x*32}px,${-y*24}px)`;
+},{passive:true});
+</script>
+</body>
+</html>
